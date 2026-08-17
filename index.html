@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Sênior - Acessibilidade</title>
+
+  <style>
+    /* Configurações Globais */
+    :root {
+      --cor-fundo: #f4f6f9;
+      --cor-texto: #111111;
+      --cor-cartao: #ffffff;
+      --cor-borda: #000000;
+      --cor-destaque: #0056b3;
+      --cor-emergencia: #d9534f;
+      --tamanho-fonte: 100%;
+    }
+
+    html {
+      font-size: var(--tamanho-fonte);
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Barra de Acessibilidade */
+    .barra-acessibilidade {
+      background-color: #1a1a1a;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .btn-acessivel {
+      background-color: #ffffff;
+      color: #000000;
+      border: 2px solid #ffffff;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .btn-acessivel:focus, 
+    .btn-acessivel:hover {
+      background-color: #ffcc00;
+      border-color: #000000;
+      outline: none;
+    }
+
+    /* Layout Principal */
+    .conteudo-principal {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .cabecalho h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+
+    /* Painel com Botões Grandes */
+    .painel-opcoes {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cartao-opcao {
+      background-color: var(--cor-cartao);
+      color: var(--cor-texto);
+      border: 3px solid var(--cor-borda);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      min-height: 80px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .cartao-opcao:focus, 
+    .cartao-opcao:hover {
+      background-color: #e6f0ff;
+      border-color: var(--cor-destaque);
+      outline: 4px solid #ffcc00;
+    }
+
+    .icone {
+      font-size: 2.5rem;
+    }
+
+    .texto-opcao {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    /* Botão de Emergência */
+    .cartao-emergencia {
+      background-color: #f8d7da;
+      border-color: var(--cor-emergencia);
+    }
+
+    .cartao-emergencia:focus, 
+    .cartao-emergencia:hover {
+      background-color: var(--cor-emergencia);
+      color: #ffffff;
+    }
+
+    /* Modo de Alto Contraste */
+    body.alto-contraste {
+      background-color: #000000 !important;
+      color: #ffff00 !important;
+    }
+
+    body.alto-contraste .cartao-opcao {
+      background-color: #000000 !important;
+      color: #ffff00 !important;
+      border: 3px solid #ffff00 !important;
+    }
+
+    body.alto-contraste .subtitulo,
+    body.alto-contraste .cabecalho h1 {
+      color: #ffffff !important;
+    }
+
+    body.alto-contraste .barra-acessibilidade {
+      background-color: #000000;
+      border-bottom: 2px solid #ffff00;
+    }
+
+    body.alto-contraste .btn-acessivel {
+      background-color: #000000;
+      color: #ffff00;
+      border: 2px solid #ffff00;
+    }
+
+    body.alto-contraste .btn-acessivel:hover,
+    body.alto-contraste .btn-acessivel:focus {
+      background-color: #ffff00;
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Superior de Acessibilidade -->
+  <nav class="barra-acessibilidade" aria-label="Controles de acessibilidade">
+    <button class="btn-acessivel" id="btn-aumentar" aria-label="Aumentar o tamanho do texto">A+</button>
+    <button class="btn-acessivel" id="btn-diminuir" aria-label="Diminuir o tamanho do texto">A-</button>
+    <button class="btn-acessivel" id="btn-contraste" aria-label="Alternar para alto contraste">Alto Contraste</button>
+    <button class="btn-acessivel" id="btn-ouvir" aria-label="Ler a página em voz alta">🔊 Ouvir</button>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="conteudo-principal">
+    <header class="cabecalho">
+      <h1>Portal Sênior</h1>
+      <p class="subtitulo">Selecione uma das opções abaixo com um clique:</p>
+    </header>
+
+    <!-- Grade de Botões de Ação Direta -->
+    <section class="painel-opcoes">
+      <button class="cartao-opcao" aria-label="Ligar para um familiar">
+        <span class="icone" aria-hidden="true">📞</span>
+        <span class="texto-opcao">Ligar para Família</span>
+      </button>
+
+      <button class="cartao-opcao" aria-label="Ver horários dos remédios">
+        <span class="icone" aria-hidden="true">💊</span>
+        <span class="texto-opcao">Meus Remédios</span>
+      </button>
+
+      <button class="cartao-opcao" aria-label="Ver lembretes do dia">
+        <span class="icone" aria-hidden="true">📅</span>
+        <span class="texto-opcao">Lembretes do Dia</span>
+      </button>
+
+      <button class="cartao-opcao cartao-emergencia" aria-label="Pedir ajuda de emergência">
+        <span class="icone" aria-hidden="true">🚨</span>
+        <span class="texto-opcao">Pedir Ajuda</span>
+      </button>
+    </section>
+  </main>
+
+  <script>
+    // Controle de Tamanho da Fonte
+    let percentualFonte = 100;
+    const btnAumentar = document.getElementById('btn-aumentar');
+    const btnDiminuir = document.getElementById('btn-diminuir');
+
+    btnAumentar.addEventListener('click', () => {
+      if (percentualFonte < 160) {
+        percentualFonte += 10;
+        document.documentElement.style.setProperty('--tamanho-fonte', `${percentualFonte}%`);
+      }
+    });
+
+    btnDiminuir.addEventListener('click', () => {
+      if (percentualFonte > 80) {
+        percentualFonte -= 10;
+        document.documentElement.style.setProperty('--tamanho-fonte', `${percentualFonte}%`);
+      }
+    });
+
+    // Controle de Alto Contraste
+    const btnContraste = document.getElementById('btn-contraste');
+    btnContraste.addEventListener('click', () => {
+      document.body.classList.toggle('alto-contraste');
+    });
+
+    // Leitura em Voz Alta
+    const btnOuvir = document.getElementById('btn-ouvir');
+    btnOuvir.addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+      const conteudo = document.querySelector('main').innerText;
+      const mensagem = new SpeechSynthesisUtterance(conteudo);
+      mensagem.lang = 'pt-BR';
+      window.speechSynthesis.speak(mensagem);
+    });
+  </script>
+
+</body>
+</html>
